@@ -1,0 +1,188 @@
+https://leetcode.com/problems/spiral-matrix/description/
+
+# LeetCode 54 — Spiral Matrix
+
+## 🧠 Approach
+
+We maintain four boundaries:
+
+* `startRow` → first row
+* `endRow` → last row
+* `startCol` → first column
+* `endCol` → last column
+
+For every layer of the matrix, traverse in this order:
+
+1. **Top** → left to right
+2. **Right** → top to bottom
+3. **Bottom** → right to left
+4. **Left** → bottom to top
+
+After completing one layer, shrink all four boundaries and repeat.
+
+## 💻 Java Solution
+
+```java
+class Solution {
+    public List<Integer> spiralOrder(int[][] matrix) {
+
+        // Store the elements in spiral order
+        List<Integer> ans = new ArrayList<>();
+
+        // Initialize the four boundaries
+        int startRow = 0;
+        int endRow = matrix.length - 1;
+        int startCol = 0;
+        int endCol = matrix[0].length - 1;
+
+        // Continue while there is still a valid layer
+        while (startRow <= endRow && startCol <= endCol) {
+
+            // 1. Traverse the top row
+            // Move from left to right
+            for (int j = startCol; j <= endCol; j++) {
+                ans.add(matrix[startRow][j]);
+            }
+
+            // 2. Traverse the right column
+            // Move from top to bottom
+            for (int i = startRow + 1; i <= endRow; i++) {
+                ans.add(matrix[i][endCol]);
+            }
+
+            // 3. Traverse the bottom row
+            // Move from right to left
+            for (int j = endCol - 1; j >= startCol; j--) {
+
+                // If only one row is remaining,
+                // it was already traversed in the top step
+                if (startRow == endRow) {
+                    break;
+                }
+
+                ans.add(matrix[endRow][j]);
+            }
+
+            // 4. Traverse the left column
+            // Move from bottom to top
+            for (int i = endRow - 1; i >= startRow + 1; i--) {
+
+                // If only one column is remaining,
+                // it was already traversed in the right step
+                if (startCol == endCol) {
+                    break;
+                }
+
+                ans.add(matrix[i][startCol]);
+            }
+
+            // Move the boundaries inward
+            startRow++;
+            endRow--;
+            startCol++;
+            endCol--;
+        }
+
+        // Return elements in spiral order
+        return ans;
+    }
+}
+```
+
+## 🔍 Dry Run
+
+For:
+
+```text
+1  2  3
+4  5  6
+7  8  9
+```
+
+Initial boundaries:
+
+```text
+startRow = 0
+endRow   = 2
+startCol = 0
+endCol   = 2
+```
+
+### Step 1 — Top
+
+```text
+1 → 2 → 3
+```
+
+`ans = [1, 2, 3]`
+
+### Step 2 — Right
+
+```text
+        ↓
+        6
+        ↓
+        9
+```
+
+`ans = [1, 2, 3, 6, 9]`
+
+### Step 3 — Bottom
+
+```text
+9 → 8 → 7
+```
+
+`ans = [1, 2, 3, 6, 9, 8, 7]`
+
+### Step 4 — Left
+
+```text
+7
+↑
+4
+```
+
+`ans = [1, 2, 3, 6, 9, 8, 7, 4]`
+
+Now shrink the boundaries:
+
+```text
+startRow = 1
+endRow   = 1
+startCol = 1
+endCol   = 1
+```
+
+Only `5` remains.
+
+Final answer:
+
+```text
+[1, 2, 3, 6, 9, 8, 7, 4, 5]
+```
+
+## ⏱️ Complexity
+
+**Time:** `O(m × n)`
+
+Every matrix element is visited once.
+
+**Space:** `O(m × n)`
+
+The returned `List` stores all matrix elements.
+
+## 🔑 Pattern to Remember
+
+```text
+TOP    → →
+RIGHT    ↓
+BOTTOM ← ←
+LEFT     ↑
+
+Then shrink the boundaries.
+```
+
+The main pattern is:
+
+**Top → Right → Bottom → Left → Shrink → Repeat**
