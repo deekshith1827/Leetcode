@@ -1,0 +1,75 @@
+https://leetcode.com/problems/search-a-2d-matrix-ii/?utm_source=chatgpt.com
+
+Yep 👍 Here’s the **GitHub-ready version** with clean comments and a dry run like we used earlier.
+
+### Search in a Sorted Matrix — Staircase Search
+
+```java
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+
+        // Start from the top-right corner
+        int row = 0;
+        int col = matrix[0].length - 1;
+
+        // Continue until we go outside the matrix
+        while (row < matrix.length && col >= 0) {
+
+            // Target found
+            if (matrix[row][col] == target) {
+                return true;
+            }
+
+            // Current element is greater than target
+            // Move left to find a smaller element
+            else if (matrix[row][col] > target) {
+                col--;
+            }
+
+            // Current element is smaller than target
+            // Move down to find a larger element
+            else {
+                row++;
+            }
+        }
+
+        // Target does not exist in the matrix
+        return false;
+    }
+}
+```
+
+### Dry Run
+
+Matrix:
+
+```text
+1   4   7   11  15
+2   5   8   12  19
+3   6   9   16  22
+10  13  14  17  24
+18  21  23  26  30
+```
+
+Target = `5`
+
+Start at **top-right** → `15`
+
+| Step | Current | Comparison | Move        |
+| ---- | ------: | ---------- | ----------- |
+| 1    |      15 | 15 > 5     | Left        |
+| 2    |      11 | 11 > 5     | Left        |
+| 3    |       7 | 7 > 5      | Left        |
+| 4    |       4 | 4 < 5      | Down        |
+| 5    |       5 | 5 == 5     | **Found ✅** |
+
+### Key idea
+
+```text
+Current > target → Move LEFT
+Current < target → Move DOWN
+Current == target → FOUND
+```
+
+**Time:** `O(rows + columns)`
+**Space:** `O(1)`
